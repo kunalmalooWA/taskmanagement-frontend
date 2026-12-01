@@ -1,0 +1,112 @@
+/* Scoped to .tasks-page. Colors derive from currentColor so it follows your existing theme (light or dark). */
+.tasks-page {
+  --tk-line: color-mix(in srgb, currentColor 16%, transparent);
+  --tk-surface: color-mix(in srgb, currentColor 5%, transparent);
+  --tk-muted: color-mix(in srgb, currentColor 62%, transparent);
+  --tk-accent: var(--accent, #2f6fed);
+}
+
+.tasks-page .sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.tasks-page .tasks-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.tasks-page .tasks-head h1 { margin: 0; }
+.tasks-page .tasks-date { font-weight: 400; color: var(--tk-muted); }
+
+/* Icon buttons */
+.tasks-page .icon-btn {
+  display: inline-grid; place-items: center; flex: none;
+  width: 2rem; height: 2rem; padding: 0; margin: 0;
+  background: transparent; color: var(--tk-muted);
+  border: 1px solid transparent; border-radius: 8px; cursor: pointer;
+}
+.tasks-page .icon-btn:hover:not(:disabled) { background: var(--tk-surface); color: inherit; }
+.tasks-page .icon-btn:disabled { opacity: .4; cursor: not-allowed; }
+.tasks-page .icon-btn.primary { background: var(--tk-accent); color: #fff; }
+.tasks-page .icon-btn.primary:hover:not(:disabled) { background: var(--tk-accent); filter: brightness(1.1); color: #fff; }
+.tasks-page .icon-btn.trash:hover:not(:disabled) { color: #dc2626; }
+.tasks-page .icon-btn.danger { background: #dc2626; color: #fff; }
+.tasks-page .icon-btn.danger:hover:not(:disabled) { background: #dc2626; color: #fff; filter: brightness(1.1); }
+.tasks-page .task-hint.warn { color: #b91c1c; }
+.tasks-page :is(.icon-btn, .earlier-toggle, select, input, textarea):focus-visible {
+  outline: 2px solid var(--tk-accent); outline-offset: 2px;
+}
+
+/* Quick add bar */
+.tasks-page .quick-add { display: flex; gap: .5rem; align-items: center; margin: 1rem 0 .25rem; }
+/* <select> is border-box by default but <input> is content-box, so they never matched.
+   Same box model + explicit height keeps the dropdown, the input and the add button level. */
+.tasks-page .quick-add :is(select, input) {
+  box-sizing: border-box; height: 2.5rem; min-width: 0; margin: 0;
+  padding: 0 .75rem; font-size: 1rem; line-height: 1.25;
+}
+.tasks-page .quick-add select { flex: 0 1 12rem; }
+.tasks-page .quick-add input { flex: 1; }
+.tasks-page .quick-add .icon-btn { width: 2.5rem; height: 2.5rem; }
+.tasks-page .tasks-shortcuts { margin: .25rem 0 1.25rem; font-size: .8rem; color: var(--tk-muted); }
+.tasks-page kbd {
+  padding: .05rem .35rem; border: 1px solid var(--tk-line); border-bottom-width: 2px;
+  border-radius: 4px; font: inherit; font-size: .75rem;
+}
+
+/* Project groups */
+.tasks-page .task-group { border: 1px solid var(--tk-line); border-radius: 10px; margin-bottom: .875rem; overflow: hidden; }
+.tasks-page .task-group-title {
+  padding: .45rem .875rem; font-weight: 600; font-size: .9rem;
+  background: var(--tk-surface); border-bottom: 1px solid var(--tk-line);
+}
+.tasks-page .task-list { list-style: none; margin: 0; padding: 0; }
+.tasks-page .task-row {
+  display: grid; grid-template-columns: auto 1fr auto auto; align-items: start; gap: .625rem;
+  padding: .55rem .875rem; border-top: 1px solid var(--tk-line);
+}
+.tasks-page .task-row:first-child { border-top: 0; }
+.tasks-page .task-dot { width: .6rem; height: .6rem; margin-top: .45rem; border: 1.5px solid var(--tk-muted); border-radius: 50%; }
+.tasks-page .task-body { min-width: 0; display: flex; flex-direction: column; gap: .25rem; }
+.tasks-page .task-text { overflow-wrap: anywhere; white-space: pre-wrap; padding-top: .2rem; }
+/* Global textarea has padding + border but no box-sizing, so width:100% overflowed under the time. */
+.tasks-page .task-body textarea {
+  box-sizing: border-box; width: 100%; max-width: 100%; margin: 0;
+  padding: .5rem .65rem; resize: vertical;
+}
+.tasks-page .task-hint { font-size: .75rem; color: var(--tk-muted); }
+.tasks-page .task-time { padding-top: .25rem; font-size: .8rem; color: var(--tk-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tasks-page .task-actions { display: inline-flex; gap: .25rem; min-width: 2rem; justify-content: flex-end; }
+
+/* Earlier (collapsed by default) */
+.tasks-page .earlier { margin-top: 1.5rem; border-top: 1px solid var(--tk-line); padding-top: .5rem; }
+.tasks-page .earlier-toggle {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .25rem; margin: 0;
+  background: transparent; color: inherit; border: 0; border-radius: 6px; font-weight: 600; cursor: pointer;
+}
+.tasks-page .earlier-toggle .count { font-weight: 400; color: var(--tk-muted); }
+.tasks-page .chev { transition: transform .15s ease; }
+.tasks-page .chev.open { transform: rotate(90deg); }
+.tasks-page .day { margin-top: 1rem; }
+.tasks-page .day-title { margin: 0 0 .5rem; font-size: 1rem; }
+
+@media (max-width: 560px) {
+  .tasks-page .quick-add { flex-wrap: wrap; }
+  .tasks-page .quick-add select { flex: 1 1 100%; }
+  .tasks-page .quick-add input { flex: 1 1 0; }
+  .tasks-page .tasks-shortcuts { display: none; }
+  .tasks-page .task-row { grid-template-columns: auto 1fr auto; }
+  .tasks-page .task-time { grid-column: 2; grid-row: 2; padding-top: 0; }
+  .tasks-page .task-actions { grid-column: 3; grid-row: 1 / span 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tasks-page .chev { transition: none; }
+}
+
+/* Monthly PDF download */
+.head-actions, .report-row { display: flex; align-items: center; gap: .75rem; }
+.report-row { justify-content: space-between; flex-wrap: wrap; margin-bottom: .75rem; }
+.report-row h1 { margin: 0; }
+.report-download { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; }
+.report-download input[type="month"] {
+  box-sizing: border-box; height: 2rem; width: 9.5rem; margin: 0; padding: 0 .5rem; font-size: .9rem;
+}
+.report-download .report-error { flex-basis: 100%; margin: 0; font-size: .8rem; color: #b91c1c; }

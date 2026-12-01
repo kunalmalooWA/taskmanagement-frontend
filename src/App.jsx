@@ -8,7 +8,7 @@ import InvitationsPage from "./pages/InvitationsPage";
 import LoginPage from "./pages/LoginPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
-import TasksPage from "./pages/TasksPage";
+import TasksPage from "./pages/Tasks/TasksPage";
 
 export default function App() {
   return (

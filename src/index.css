@@ -1,57 +1,58 @@
-:root { font-family: system-ui, sans-serif; color: #1a1a1a; background: #f4f5f7; }
-body { margin: 0; min-height: 100vh; }
-.card { background: #fff; padding: 2rem; border-radius: 12px; width: min(420px, 92vw);
-        box-shadow: 0 2px 12px rgba(0,0,0,.08); }
-h1 { margin-top: 0; font-size: 1.4rem; }
-form { display: grid; gap: 1rem; }
-label { display: grid; gap: .3rem; font-size: .9rem; }
-input { padding: .6rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
-button { padding: .65rem; border: 0; border-radius: 8px; background: #2563eb; color: #fff;
-         font-size: 1rem; cursor: pointer; width: 100%; margin-top: .5rem; }
-button.secondary { background: #e5e7eb; color: #1a1a1a; }
-button:disabled { opacity: .6; cursor: not-allowed; }
-.error { color: #b91c1c; margin: 0; }
-.success { color: #15803d; }
+    *, *::before, *::after { box-sizing: border-box; }
+    :root { font-family: system-ui, sans-serif; color: #1a1a1a; background: #f4f5f7; }
+    body { margin: 0; min-height: 100vh; }
+    .card { background: #fff; padding: 2rem; border-radius: 12px; width: min(420px, 92vw);
+            box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+    h1 { margin-top: 0; font-size: 1.4rem; }
+    form { display: grid; gap: 1rem; }
+    label { display: grid; gap: .3rem; font-size: .9rem; }
+    input { padding: .6rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+    button { padding: .65rem; border: 0; border-radius: 8px; background: #2563eb; color: #fff;
+             font-size: 1rem; cursor: pointer; width: 100%; margin-top: .5rem; }
+    button.secondary { background: #e5e7eb; color: #1a1a1a; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .error { color: #b91c1c; margin: 0; }
+    .success { color: #15803d; }
 
-.card { margin: 10vh auto 0; }
+    .card { margin: 10vh auto 0; }
 
-.shell { min-height: 100vh; }
-.nav { display: flex; align-items: center; gap: 1rem; padding: .75rem 1.5rem; background: #fff;
-       box-shadow: 0 1px 6px rgba(0,0,0,.08); }
-.nav nav { display: flex; gap: 1rem; margin-left: 1rem; }
-.nav a { text-decoration: none; color: #555; padding: .3rem .1rem; }
-.nav a.active { color: #2563eb; border-bottom: 2px solid #2563eb; }
-.spacer { flex: 1; }
-.content { padding: 1.5rem; display: flex; justify-content: center; }
-.panel { background: #fff; padding: 1.5rem 2rem; border-radius: 12px; width: min(900px, 100%);
-         box-shadow: 0 2px 12px rgba(0,0,0,.08); }
-.panel section { margin-top: 1.5rem; }
-.panel h1 { margin-top: 0; font-size: 1.4rem; }
-.panel h2 { font-size: 1.05rem; }
+    .shell { min-height: 100vh; }
+    .nav { display: flex; align-items: center; gap: 1rem; padding: .75rem 1.5rem; background: #fff;
+           box-shadow: 0 1px 6px rgba(0,0,0,.08); }
+    .nav nav { display: flex; gap: 1rem; margin-left: 1rem; }
+    .nav a { text-decoration: none; color: #555; padding: .3rem .1rem; }
+    .nav a.active { color: #2563eb; border-bottom: 2px solid #2563eb; }
+    .spacer { flex: 1; }
+    .content { padding: 1.5rem; display: flex; justify-content: center; }
+    .panel { background: #fff; padding: 1.5rem 2rem; border-radius: 12px; width: min(900px, 100%);
+             box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+    .panel section { margin-top: 1.5rem; }
+    .panel h1 { margin-top: 0; font-size: 1.4rem; }
+    .panel h2 { font-size: 1.05rem; }
 
-button.small { width: auto; padding: .35rem .75rem; font-size: .85rem; margin: 0 .25rem 0 0; }
-.inline-form { display: flex; gap: .75rem; }
-.inline-form input { flex: 1; }
-.inline-form button { width: auto; margin: 0; padding: .6rem 1.2rem; }
-.hint { color: #666; font-size: .85rem; }
+    button.small { width: auto; padding: .35rem .75rem; font-size: .85rem; margin: 0 .25rem 0 0; }
+    .inline-form { display: flex; gap: .75rem; }
+    .inline-form input { flex: 1; }
+    .inline-form button { width: auto; margin: 0; padding: .6rem 1.2rem; }
+    .hint { color: #666; font-size: .85rem; }
 
-.notice { padding: .75rem 1rem; border-radius: 8px; margin-top: 1rem; }
-.notice p { margin: .25rem 0; }
-.notice.success { background: #ecfdf5; }
-.notice.warning { background: #fffbeb; }
+    .notice { padding: .75rem 1rem; border-radius: 8px; margin-top: 1rem; }
+    .notice p { margin: .25rem 0; }
+    .notice.success { background: #ecfdf5; }
+    .notice.warning { background: #fffbeb; }
 
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid #eee; }
-td.actions { white-space: nowrap; text-align: right; }
-.badge { padding: .15rem .55rem; border-radius: 999px; font-size: .78rem; background: #e5e7eb; }
-.badge.pending { background: #dbeafe; color: #1e40af; }
-.badge.accepted { background: #dcfce7; color: #166534; }
-.badge.expired, .badge.revoked, .badge.declined { background: #fee2e2; color: #991b1b; }
-.check { display: flex; align-items: center; gap: .5rem; padding: .25rem 0; }
-.check input { padding: 0; }
-.pick { border: 1px solid #ddd; border-radius: 8px; padding: .75rem 1rem; }
-select, textarea { padding: .6rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem;
-                   font-family: inherit; }
-td textarea { width: 100%; box-sizing: border-box; }
-.inline-form select { flex: 1; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid #eee; }
+    td.actions { white-space: nowrap; text-align: right; }
+    .badge { padding: .15rem .55rem; border-radius: 999px; font-size: .78rem; background: #e5e7eb; }
+    .badge.pending { background: #dbeafe; color: #1e40af; }
+    .badge.accepted { background: #dcfce7; color: #166534; }
+    .badge.expired, .badge.revoked, .badge.declined { background: #fee2e2; color: #991b1b; }
+    .check { display: flex; align-items: center; gap: .5rem; padding: .25rem 0; }
+    .check input { padding: 0; }
+    .pick { border: 1px solid #ddd; border-radius: 8px; padding: .75rem 1rem; }
+    select, textarea { padding: .6rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem;
+                       font-family: inherit; }
+    td textarea { width: 100%; box-sizing: border-box; }
+    .inline-form select { flex: 1; }
